@@ -19,10 +19,9 @@ source=(
     "io.github.kithub.svg::https://raw.githubusercontent.com/Ekonop/Kithub/v${pkgver}/data/icons/scalable/apps/io.github.kithub.svg"
     "io.github.kithub.desktop"
 )
-# Update with `updpkgsums` after publishing the release.
-sha256sums=('SKIP'
-            'SKIP'
-            'SKIP')
+sha256sums=('58faf3fe46bd7a394771c37acc16e7a45978a68cbb2471a7c0efd6a88b3a3bed'
+            'fb41a143b7411501d81d65f58151c1ae3d24a8d30a5d133b7f820a1824ee2433'
+            '96bbf2f43ca619fbb508828934f251c0b92eb170b5384f467c0335221f3c55b7')
 
 package() {
     install -Dm755 "${srcdir}/Kithub-${pkgver}-x86_64.AppImage" "${pkgdir}/opt/kithub/kithub.AppImage"
