@@ -114,6 +114,7 @@ done
 EXTRA_PLUGINS=()
 for plugin_rel in \
     kf6/parts/katepart.so \
+    platforms/libqoffscreen.so \
     tls/libqopensslbackend.so \
     tls/libqcertonlybackend.so; do
     src="/usr/lib/qt6/plugins/${plugin_rel}"
@@ -173,9 +174,9 @@ exec "$HERE/usr/bin/kithub" "$@"
 EOF
 chmod +x "$APPDIR/AppRun"
 
-# Fix .DirIcon symlink warning in appimagetool
+# Provide a valid .DirIcon for appimagetool
 rm -f "$APPDIR/.DirIcon"
-ln -sf "usr/share/icons/hicolor/scalable/apps/${APP_ID}.svg" "$APPDIR/.DirIcon"
+cp -f "$APPDIR/usr/share/icons/hicolor/scalable/apps/${APP_ID}.svg" "$APPDIR/.DirIcon"
 
 OUT_NAME="Kithub-${VERSION}-${ARCH}.AppImage"
 OUT_PATH="$DIST_DIR/$OUT_NAME"
