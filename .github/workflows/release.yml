@@ -29,7 +29,11 @@ jobs:
             extra-cmake-modules qt6-base qt6-svg \
             kcoreaddons kconfig kconfigwidgets ki18n kxmlgui kwidgetsaddons \
             knotifications ktexteditor syntax-highlighting kparts \
-            speech-dispatcher appstream zsync
+            appstream zsync
+          # Remove optional Qt text-to-speech backends whose runtime deps aren't
+          # needed by Kithub (linuxdeploy-plugin-qt otherwise fails on libspeechd/libflite).
+          rm -f /usr/lib/qt6/plugins/texttospeech/libqtexttospeech_speechd.so \
+                /usr/lib/qt6/plugins/texttospeech/libqtexttospeech_flite.so
 
       - name: Checkout repository
         uses: actions/checkout@v4
