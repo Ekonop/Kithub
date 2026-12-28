@@ -28,7 +28,7 @@ export APPIMAGE_EXTRACT_AND_RUN=1
 export NO_STRIP="${NO_STRIP:-1}"
 export ARCH
 
-log() { printf '[build-appimage] %s\n' "$*"; }
+log() { printf '[build-appimage] %s\n' "$*" >&2; }
 
 ensure_tool() {
     local name="$1"
@@ -80,6 +80,21 @@ fi
 # Verify required KF6 data files installed by CMake
 [[ -d "$APPDIR/usr/share/kxmlgui5/kithub" ]] || { echo "Missing kxmlgui5 .rc files!" >&2; exit 1; }
 log "Found $(find "$APPDIR/usr/share/kxmlgui5/kithub" -name '*.rc' | wc -l) XMLGUI .rc files."
+
+# Upstream CMakeLists.txt expands $ENV{DESTDIR} at configure time in install(CODE),
+# so msgfmt writes to /usr/share/locale instead of $APPDIR/usr/share/locale.
+# Compile translations directly into AppDir so the AppImage is self-contained.
+if command -v msgfmt >/dev/null 2>&1; then
+    for po_file in "$ROOT_DIR"/po/*.po; do
+        [[ -f "$po_file" ]] || continue
+        lang="$(basename "$po_file" .po)"
+        for variant in "$lang" en_GB; do
+            dest_dir="$APPDIR/usr/share/locale/${variant}/LC_MESSAGES"
+            mkdir -p "$dest_dir"
+            msgfmt -o "$dest_dir/kithub.mo" "$po_file"
+        done
+    done
+fi
 log "Found $(find "$APPDIR/usr/share/locale" -name 'kithub.mo' 2>/dev/null | wc -l) kithub.mo translation file(s)."
 
 # Defensively bundle external syntax-highlighting XML definitions if present.

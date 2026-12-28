@@ -71,8 +71,9 @@ jobs:
           fi
           echo "--- Checking katepart.so plugin ---"
           test -f "$TEST_DIR/squashfs-root/usr/plugins/kf6/parts/katepart.so"
-          echo "--- Checking kxmlgui5 .rc files ---"
+          echo "--- Checking kxmlgui5 .rc files and translations ---"
           test -d "$TEST_DIR/squashfs-root/usr/share/kxmlgui5/kithub"
+          test -f "$TEST_DIR/squashfs-root/usr/share/locale/en_GB/LC_MESSAGES/kithub.mo"
           echo "--- Running --version (offscreen) ---"
           QT_QPA_PLATFORM=offscreen ./squashfs-root/AppRun --version
           echo "--- Running --help (offscreen) ---"

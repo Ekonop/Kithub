@@ -49,10 +49,10 @@ Direct `DT_NEEDED` libraries on the built binary (via `readelf -d`):
 1. **No QML imports**: Grep across `src/` shows Kithub is a pure Qt Widgets + KF6
    application. It does **not** directly import QML modules (only `libQt6Qml.so.6`
    appears as a transitive `ldd` dependency of KF6/KTextEditor).
-2. **Syntax highlighting data**: On Arch Linux (KF6 6.33), `syntax-highlighting`
-   embeds its definitions into `libKF6SyntaxHighlighting.so` as Qt resources —
-   there is no `/usr/share/kf6/syntax-highlighting` directory.
-   `packaging/build-appimage.sh` still copies it defensively if present.
+2. **Syntax highlighting data**: `packaging/build-appimage.sh` copies
+   `/usr/share/kf6/syntax-highlighting` and `/usr/share/org.kde.syntax-highlighting`
+   if present. On `archlinux:latest` CI, `/usr/share/org.kde.syntax-highlighting`
+   was found and bundled cleanly.
 3. **KTextEditor plugin (`katepart.so`)**: `ktexteditor` ships
    `/usr/lib/qt6/plugins/kf6/parts/katepart.so`. `linuxdeploy-plugin-qt` can miss
    KF6 parts plugins and Qt TLS backends (`libqopensslbackend.so`,
@@ -60,8 +60,12 @@ Direct `DT_NEEDED` libraries on the built binary (via `readelf -d`):
    them with `--library`.
 4. **XMLGUI `.rc` files and translations**: All 14 `.rc` files under
    `/usr/share/kxmlgui5/kithub/` and `kithub.mo` translations under
-   `/usr/share/locale/{en,en_GB}/LC_MESSAGES/` are installed into `AppDir/usr/share/`
-   and exposed at runtime via `XDG_DATA_DIRS` in `AppRun`.
+   `/usr/share/locale/{en,en_GB}/LC_MESSAGES/` are bundled into `AppDir/usr/share/`
+   and exposed at runtime via `XDG_DATA_DIRS` in `AppRun`. Note: upstream's
+   `CMakeLists.txt` expands `$ENV{DESTDIR}` at configure time inside
+   `install(CODE ...)`, causing `msgfmt` to ignore `DESTDIR`;
+   `packaging/build-appimage.sh` works around this by compiling `po/*.po`
+   directly into `AppDir/usr/share/locale/`.
 5. **Relocatable `.desktop` file**: Upstream `data/io.github.kithub.desktop` uses
    `@KDE_INSTALL_FULL_BINDIR@/kithub %U` and `TryExec=` (needed for Plasma 6
    systemd sessions). `packaging/build-appimage.sh` patches only the `AppDir`
