@@ -1,0 +1,33 @@
+# Maintainer: Vansh <121631231+Ekonop@users.noreply.github.com>
+# Upstream: https://github.com/StevenEnder/Kithub
+# Fork releases: https://github.com/Ekonop/Kithub/releases
+
+pkgname=kithub-bin
+pkgver=1.2.0
+pkgrel=1
+pkgdesc="Native Qt6/KDE Frameworks 6 desktop client for GitHub and local Git repositories (AppImage)"
+arch=('x86_64')
+url="https://github.com/Ekonop/Kithub"
+license=('GPL-3.0-or-later')
+depends=('fuse2' 'glibc' 'zlib' 'hicolor-icon-theme')
+optdepends=('git: local repository operations')
+provides=('kithub')
+conflicts=('kithub' 'kithub-git')
+options=('!strip' '!debug')
+source=(
+    "Kithub-${pkgver}-x86_64.AppImage::${url}/releases/download/v${pkgver}/Kithub-${pkgver}-x86_64.AppImage"
+    "io.github.kithub.svg::https://raw.githubusercontent.com/Ekonop/Kithub/v${pkgver}/data/icons/scalable/apps/io.github.kithub.svg"
+    "io.github.kithub.desktop"
+)
+# Update with `updpkgsums` after publishing the release.
+sha256sums=('SKIP'
+            'SKIP'
+            'SKIP')
+
+package() {
+    install -Dm755 "${srcdir}/Kithub-${pkgver}-x86_64.AppImage" "${pkgdir}/opt/kithub/kithub.AppImage"
+    install -dm755 "${pkgdir}/usr/bin"
+    ln -s /opt/kithub/kithub.AppImage "${pkgdir}/usr/bin/kithub"
+    install -Dm644 "${srcdir}/io.github.kithub.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/io.github.kithub.svg"
+    install -Dm644 "${srcdir}/io.github.kithub.desktop" "${pkgdir}/usr/share/applications/io.github.kithub.desktop"
+}
