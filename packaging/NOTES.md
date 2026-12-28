@@ -30,6 +30,9 @@ Direct `DT_NEEDED` libraries on the built binary (via `readelf -d`):
   `sonnet`, `kcompletion`, `kcolorscheme`, `kiconthemes`, `kxmlgui`, etc.
   CMake still explicitly calls `find_package()` for each listed component.
 - `qt6-svg` is added in CI for crisp SVG icon rendering (`iconengines/libqsvgicon.so`).
+- `speech-dispatcher` is added in CI because `KF6TextEditor` transitively links
+  `Qt6TextToSpeech`, causing `linuxdeploy-plugin-qt` to bundle
+  `libqtexttospeech_speechd.so` (which requires `libspeechd.so.2`).
 - `gettext` (`msgfmt`) is used at install time to compile `po/en.po` into `kithub.mo`.
 
 ### Ubuntu 24.04 LTS (`noble`) — source build NOT possible from default repos

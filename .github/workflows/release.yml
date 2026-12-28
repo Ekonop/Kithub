@@ -29,7 +29,7 @@ jobs:
             extra-cmake-modules qt6-base qt6-svg \
             kcoreaddons kconfig kconfigwidgets ki18n kxmlgui kwidgetsaddons \
             knotifications ktexteditor syntax-highlighting kparts \
-            appstream zsync
+            speech-dispatcher appstream zsync
 
       - name: Checkout repository
         uses: actions/checkout@v4
