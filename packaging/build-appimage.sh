@@ -157,6 +157,9 @@ fi
 
 # Custom AppRun sets XDG_DATA_DIRS (for kxmlgui5 .rc & locale) and QT_PLUGIN_PATH
 # (for katepart.so & Qt TLS/platform plugins).
+# IMPORTANT: rm -f first because linuxdeploy creates AppRun as a symlink to
+# usr/bin/kithub — writing through it would overwrite the binary!
+rm -f "$APPDIR/AppRun"
 cat > "$APPDIR/AppRun" <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
@@ -169,6 +172,10 @@ export QT_QPA_PLATFORM_PLUGIN_PATH="$HERE/usr/plugins/platforms${QT_QPA_PLATFORM
 exec "$HERE/usr/bin/kithub" "$@"
 EOF
 chmod +x "$APPDIR/AppRun"
+
+# Fix .DirIcon symlink warning in appimagetool
+rm -f "$APPDIR/.DirIcon"
+ln -sf "usr/share/icons/hicolor/scalable/apps/${APP_ID}.svg" "$APPDIR/.DirIcon"
 
 OUT_NAME="Kithub-${VERSION}-${ARCH}.AppImage"
 OUT_PATH="$DIST_DIR/$OUT_NAME"
