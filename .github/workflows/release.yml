@@ -26,7 +26,7 @@ jobs:
         run: |
           pacman -Syu --noconfirm --needed \
             base-devel cmake ninja git curl file patchelf gettext \
-            extra-cmake-modules qt6-base qt6-svg \
+            extra-cmake-modules qt6-base qt6-svg qt6-wayland \
             kcoreaddons kconfig kconfigwidgets ki18n kxmlgui kwidgetsaddons \
             knotifications ktexteditor syntax-highlighting kparts \
             appstream zsync
@@ -73,8 +73,10 @@ jobs:
             echo "ERROR: Unresolved shared libraries found in AppImage!" >&2
             exit 1
           fi
-          echo "--- Checking katepart.so plugin ---"
+          echo "--- Checking katepart.so and Wayland plugins ---"
           test -f "$TEST_DIR/squashfs-root/usr/plugins/kf6/parts/katepart.so"
+          test -f "$TEST_DIR/squashfs-root/usr/plugins/platforms/libqwayland.so" -o \
+               -f "$TEST_DIR/squashfs-root/usr/plugins/platforms/libqwayland-generic.so"
           echo "--- Checking kxmlgui5 .rc files and translations ---"
           test -d "$TEST_DIR/squashfs-root/usr/share/kxmlgui5/kithub"
           test -f "$TEST_DIR/squashfs-root/usr/share/locale/en_GB/LC_MESSAGES/kithub.mo"

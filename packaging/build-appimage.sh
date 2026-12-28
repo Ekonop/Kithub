@@ -115,6 +115,11 @@ EXTRA_PLUGINS=()
 for plugin_rel in \
     kf6/parts/katepart.so \
     platforms/libqoffscreen.so \
+    platforms/libqwayland.so \
+    platforms/libqwayland-generic.so \
+    wayland-shell-integration/libxdg-shell.so \
+    wayland-decoration-client/libbradient.so \
+    wayland-graphics-integration-client/libqt-plugin-wayland-egl.so \
     tls/libqopensslbackend.so \
     tls/libqcertonlybackend.so; do
     src="/usr/lib/qt6/plugins/${plugin_rel}"
