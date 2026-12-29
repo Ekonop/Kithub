@@ -15,7 +15,7 @@ provides=('kithub')
 conflicts=('kithub' 'kithub-git')
 options=('!strip' '!debug')
 source=(
-    "Kithub-${pkgver}-x86_64.AppImage::${url}/releases/download/v${pkgver}/Kithub-${pkgver}-x86_64.AppImage"
+    "Kithub-${pkgver}-${CARCH}.AppImage::${url}/releases/download/v${pkgver}/Kithub-${pkgver}-${CARCH}.AppImage"
     "io.github.kithub.svg::https://raw.githubusercontent.com/Ekonop/Kithub/v${pkgver}/data/icons/scalable/apps/io.github.kithub.svg"
     "io.github.kithub.desktop"
 )
@@ -24,9 +24,9 @@ sha256sums=('58faf3fe46bd7a394771c37acc16e7a45978a68cbb2471a7c0efd6a88b3a3bed'
             '96bbf2f43ca619fbb508828934f251c0b92eb170b5384f467c0335221f3c55b7')
 
 package() {
-    install -Dm755 "${srcdir}/Kithub-${pkgver}-x86_64.AppImage" "${pkgdir}/opt/kithub/kithub.AppImage"
+    install -Dm755 "${srcdir}/Kithub-${pkgver}-${CARCH}.AppImage" "${pkgdir}/usr/lib/kithub/kithub.AppImage"
     install -dm755 "${pkgdir}/usr/bin"
-    ln -s /opt/kithub/kithub.AppImage "${pkgdir}/usr/bin/kithub"
+    ln -s /usr/lib/kithub/kithub.AppImage "${pkgdir}/usr/bin/kithub"
     install -Dm644 "${srcdir}/io.github.kithub.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/io.github.kithub.svg"
     install -Dm644 "${srcdir}/io.github.kithub.desktop" "${pkgdir}/usr/share/applications/io.github.kithub.desktop"
 }
